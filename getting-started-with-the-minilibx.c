@@ -29,7 +29,8 @@ int main(void)
 	win_ptr = mlx_new_window(mlx_ptr, WINDOW_WIDTH, WINDOW_HEIGHT, "My first window!");
 	if (win_ptr == NULL)
 	{
-		free(win_ptr);
+		mlx_destroy_display(mlx_ptr);
+		free(mlx_ptr);
 		return (MLX_ERROR);
 	}
 	while (1)
